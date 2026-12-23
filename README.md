@@ -1,14 +1,10 @@
-Here is the **final, perfectly formatted README** with all 8 screenshots placed in their correct logical sections. Copy this entire block and paste it into your GitHub `README.md` file.
 
-***
-
-```markdown
 # Agentic SIEM & SecOps Pipeline: AI-Driven Triage
 
-## 📌 Executive Summary
+##  Executive Summary
 Traditional SIEMs cannot triage AI-specific alerts. This project implements an **agentic SIEM pipeline** where an AI agent acts as the SOC analyst. It ingests audit logs from the Agentic Threat Hunting Proxy (Project 6), correlates them into alerts, and uses a LangChain agent to triage—querying history, mapping to MITRE ATLAS, and deciding whether to escalate to human review or trigger a Kill Switch.
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```mermaid
 graph TD
@@ -31,7 +27,7 @@ graph TD
 3. **Human-in-the-Loop (HITL):** High-impact actions (Kill Switch) require human approval. The agent returns `PENDING_APPROVAL` instead of auto-revoking.
 4. **Audit Trail:** Every triage decision is logged to `triage_audit.jsonl` for compliance.
 
-## 💻 Technical Stack & Architecture
+##  Technical Stack & Architecture
 
 **Project Structure:**
 ```
@@ -62,13 +58,13 @@ agentic-siem/
 **Dependencies:**
 <img width="1359" height="120" alt="Dependencies" src="https://github.com/user-attachments/assets/6f4e0641-a5ae-43a2-bf28-ffaa9f49f0c2" />
 
-## 📥 Input Data
+##  Input Data
 
 The SIEM ingests audit events from the Agentic Threat Hunting Proxy (Project 6). These include `ALLOW` and `BLOCK` events with risk tiers, MITRE ATLAS mappings, and timestamps.
 
 <img width="1366" height="165" alt="Input Data - BLOCK Events" src="https://github.com/user-attachments/assets/b9b1e164-137d-4e77-b452-98983be06cfb" />
 
-## 🧪 Evidence
+##  Evidence
 
 ### 1. SIEM Ingestion & Correlation
 *The orchestrator loaded 10 events and correlated 2 alerts from the BLOCK events.*
@@ -85,7 +81,7 @@ The SIEM ingests audit events from the Agentic Threat Hunting Proxy (Project 6).
 
 *(Insert Screenshot of `type triage_audit.jsonl` here if not already covered)*
 
-## 🎯 Senior-Level Features
+## Features
 
 ### 1. Event Correlation
 - Correlates multiple BLOCK events from the same agent within a 5-minute window into a single high-severity alert.
@@ -100,13 +96,13 @@ The SIEM ingests audit events from the Agentic Threat Hunting Proxy (Project 6).
 ### 4. Audit Trail
 - Every triage decision is logged to `triage_audit.jsonl` for compliance.
 
-## 🚀 How to Run
+##  How to Run
 1. `pip install langchain langchain-ollama fastapi uvicorn pandas`
 2. Copy `audit_events.jsonl` from the Agentic Threat Hunting project.
 3. Run: `set PYTHONPATH=. && python src\orchestrator.py`
 4. View audit trail: `type triage_audit.jsonl`
 
-## 🎯 Senior-Level Skills Demonstrated
+##  Skills Demonstrated
 - **Agentic SIEM:** AI-driven alert triage (a top requirement in senior AI Security roles)
 - **Event Correlation:** Time-window correlation for AI-specific alerts
 - **AI Agent Security:** The triage agent is itself secured with HITL and audit logging
@@ -115,4 +111,3 @@ The SIEM ingests audit events from the Agentic Threat Hunting Proxy (Project 6).
 
 ---
 *Conducted by Salphine Chemos as part of an AI Security Engineering portfolio.*
-```
